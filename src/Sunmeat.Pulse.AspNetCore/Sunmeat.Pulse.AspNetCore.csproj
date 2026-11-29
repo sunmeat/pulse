@@ -2,6 +2,8 @@
   <PropertyGroup>
     <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
     <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
     <PackageId>Sunmeat.Pulse.AspNetCore</PackageId>
     <Description>Privacy-conscious ASP.NET Core request logging for Sunmeat.Pulse.</Description>
   </PropertyGroup>

@@ -3,6 +3,8 @@
     <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
     <PackageId>Sunmeat.Pulse</PackageId>
     <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
     <Description>Feel the heartbeat of your application. Structured .NET logging for terminals, files, and custom destinations.</Description>
   </PropertyGroup>
   <ItemGroup>

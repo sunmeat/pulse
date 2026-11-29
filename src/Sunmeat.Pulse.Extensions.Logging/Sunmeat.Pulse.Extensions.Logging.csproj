@@ -2,6 +2,8 @@
   <PropertyGroup>
     <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
     <IsPackable>true</IsPackable>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <EnablePackageValidation>true</EnablePackageValidation>
     <PackageId>Sunmeat.Pulse.Extensions.Logging</PackageId>
     <Description>Microsoft.Extensions.Logging provider for Sunmeat.Pulse.</Description>
   </PropertyGroup>

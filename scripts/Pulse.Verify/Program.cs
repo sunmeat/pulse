@@ -116,6 +116,8 @@ static void CheckPackages(string root, string artifacts, string version)
         {
             Required(archive, "tools/net10.0/any/DotnetToolSettings.xml");
             Required(archive, "tools/net10.0/any/" + id + ".dll");
+            using var symbols = ZipFile.OpenRead(Path.Combine(artifacts, $"{id}.{version}.snupkg"));
+            CheckSourceLink(symbols, "tools/net10.0/any/" + id + ".pdb", commit);
         }
         else
         {
@@ -127,15 +129,20 @@ static void CheckPackages(string root, string artifacts, string version)
                 Required(archive, $"lib/{tfm}/{id}.dll");
                 Required(archive, $"lib/{tfm}/{id}.xml");
                 Need(dependencyGroups.Contains(tfm), $"{id} is missing a dependency group for {tfm}.");
-                using var pdb = Required(symbols, $"lib/{tfm}/{id}.pdb").Open();
-                using var bytes = new MemoryStream();
-                pdb.CopyTo(bytes);
-                Need(Encoding.UTF8.GetString(bytes.ToArray()).Contains("raw.githubusercontent.com/sunmeat/pulse/" + commit, StringComparison.Ordinal),
-                    $"{id} symbol package is missing Source Link for {tfm}.");
+                CheckSourceLink(symbols, $"lib/{tfm}/{id}.pdb", commit);
             }
         }
         Console.WriteLine($"{id} {version}: content, metadata and supported targets verified.");
     }
+}
+
+static void CheckSourceLink(ZipArchive symbols, string path, string commit)
+{
+    using var pdb = Required(symbols, path).Open();
+    using var bytes = new MemoryStream();
+    pdb.CopyTo(bytes);
+    Need(Encoding.UTF8.GetString(bytes.ToArray()).Contains("raw.githubusercontent.com/sunmeat/pulse/" + commit, StringComparison.Ordinal),
+        $"{path} is missing Source Link.");
 }
 
 static async Task Smoke(string feed, string version)

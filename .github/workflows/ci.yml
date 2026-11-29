@@ -30,7 +30,7 @@ jobs:
       - name: Release build and analyzers
         run: dotnet build -c Release --no-restore -p:EnableNETAnalyzers=true
       - name: Unit and integration tests on every target
-        run: dotnet test -c Release --no-build --no-restore --collect "XPlat Code Coverage" --results-directory TestResults
+        run: dotnet test -c Release --no-build --no-restore --collect "XPlat Code Coverage" --settings tests/coverage.runsettings --results-directory TestResults
       - name: Verify both READMEs (Unix)
         if: runner.os != 'Windows'
         run: bash scripts/check-readme.sh
