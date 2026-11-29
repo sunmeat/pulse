@@ -1,0 +1,29 @@
+<Project>
+  <PropertyGroup Condition="'$(IsPackable)' == 'true'">
+    <Version>1.0.0</Version>
+    <Authors>Олександр Загоруйко</Authors>
+    <Company>sunmeat.dev</Company>
+    <Copyright>Copyright © 2026 Oleksandr Zahoruiko (sunmeat.dev)</Copyright>
+    <PackageReleaseNotes>Initial release of Sunmeat.Pulse.</PackageReleaseNotes>
+    <PackageTags>logging;structured-logging;diagnostics;console;dotnet</PackageTags>
+    <PackageProjectUrl>https://sunmeat.dev/</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/sunmeat/pulse</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>pulse.png</PackageIcon>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <DebugType>portable</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(IsPackable)' == 'true' and '$(PackAsTool)' != 'true'">
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(IsPackable)' == 'true'">
+    <None Include="$(MSBuildThisFileDirectory)README.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)README.uk.md" Pack="true" PackagePath="/" />
+    <None Include="$(MSBuildThisFileDirectory)docs/pulse.png" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>

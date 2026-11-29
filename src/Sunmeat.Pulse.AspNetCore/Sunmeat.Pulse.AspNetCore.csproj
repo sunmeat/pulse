@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>Sunmeat.Pulse.AspNetCore</PackageId>
+    <Description>Privacy-conscious ASP.NET Core request logging for Sunmeat.Pulse.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Pulse/Sunmeat.Pulse.csproj" />
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    <ProjectReference Include="../Sunmeat.Pulse.Extensions.Logging/Sunmeat.Pulse.Extensions.Logging.csproj" />
+  </ItemGroup>
+</Project>

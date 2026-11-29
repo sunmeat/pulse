@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>Sunmeat.Pulse.SQLite</PackageId>
+    <Description>Transactional SQLite logging for Sunmeat.Pulse.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Pulse/Sunmeat.Pulse.csproj" />
+    <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+</Project>

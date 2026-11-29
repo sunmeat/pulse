@@ -1,0 +1,14 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <OutputType>Exe</OutputType>
+    <IsPackable>true</IsPackable>
+    <PackageId>Sunmeat.Pulse.Cli</PackageId>
+    <Description>Read, search, summarize and export local Sunmeat.Pulse logs.</Description>
+    <PackAsTool>true</PackAsTool>
+    <ToolCommandName>pulse</ToolCommandName>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Pulse/Sunmeat.Pulse.csproj" />
+  </ItemGroup>
+</Project>

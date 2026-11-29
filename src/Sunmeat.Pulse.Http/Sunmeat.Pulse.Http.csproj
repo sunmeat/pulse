@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>Sunmeat.Pulse.Http</PackageId>
+    <Description>Batched HTTP and HTTPS logging for Sunmeat.Pulse.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Pulse/Sunmeat.Pulse.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,3 @@
+# Third-party notices
+
+The core package uses [System.Formats.Cbor](https://www.nuget.org/packages/System.Formats.Cbor) (MIT) and [Tomlyn](https://www.nuget.org/packages/Tomlyn) (BSD-2-Clause) for document exports. The HTTP sink uses the .NET BCL. The SQLite integration uses [Microsoft.Data.Sqlite](https://www.nuget.org/packages/Microsoft.Data.Sqlite) (MIT), SQLitePCLRaw (Apache-2.0), and SQLite (public domain). Hosting integrations use Microsoft.Extensions dependencies and the ASP.NET Core shared framework (MIT). The benchmark and test projects have separate development dependencies. NuGet packages retain their original licenses.

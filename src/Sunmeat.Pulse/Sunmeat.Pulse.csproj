@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
+    <PackageId>Sunmeat.Pulse</PackageId>
+    <IsPackable>true</IsPackable>
+    <Description>Feel the heartbeat of your application. Structured .NET logging for terminals, files, and custom destinations.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.Formats.Cbor" Version="10.0.15" />
+    <PackageReference Include="Tomlyn" Version="2.11.1" />
+  </ItemGroup>
+</Project>

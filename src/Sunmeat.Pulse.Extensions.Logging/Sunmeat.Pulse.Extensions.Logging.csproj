@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFrameworks>$(PulseFrameworks)</TargetFrameworks>
+    <IsPackable>true</IsPackable>
+    <PackageId>Sunmeat.Pulse.Extensions.Logging</PackageId>
+    <Description>Microsoft.Extensions.Logging provider for Sunmeat.Pulse.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="../Sunmeat.Pulse/Sunmeat.Pulse.csproj" />
+    <PackageReference Include="Microsoft.Extensions.Logging" Version="10.0.15" />
+    <PackageReference Include="Microsoft.Extensions.Hosting.Abstractions" Version="10.0.15" />
+  </ItemGroup>
+</Project>
