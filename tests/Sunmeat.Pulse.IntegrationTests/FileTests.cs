@@ -36,6 +36,7 @@ public sealed class FileTests : IDisposable
         logger.Warning("Multiline, \"quoted\"\n<test>\u001b[31m");
         await logger.FlushAsync();
         Assert.True(File.Exists(path));
+        await logger.ShutdownAsync();
 
         switch (extension)
         {
@@ -184,6 +185,7 @@ public sealed class FileTests : IDisposable
         for (var i = 0; i < 5; i++)
             log.Info("Row {Value} {Text}", i, new string('p', 60));
         await log.FlushAsync();
+        await log.ShutdownAsync();
         Assert.Equal("keep", await File.ReadAllTextAsync(unrelated));
         var files = Directory.GetFiles(directory, "logs.pulse.*");
         Assert.Equal(2, files.Length);

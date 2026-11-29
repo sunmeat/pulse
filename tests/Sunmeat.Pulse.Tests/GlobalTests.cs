@@ -100,6 +100,57 @@ public sealed class GlobalTests : IAsyncLifetime
     }
 
     [Fact]
+    public async Task TerminalToolsRenderStructuredValuesWithRedactionAndBoundedProgress()
+    {
+        using var writer = new StringWriter();
+        var previous = Console.Out;
+        try
+        {
+            Console.SetOut(writer);
+            Pulse.Configure(options => options.Console.ColorMode = PulseColorMode.None);
+            Pulse.Header("Logging");
+            Pulse.Section("Current jobs");
+            Pulse.Separator();
+            Pulse.Panel("Ready\nAwaiting workers", "Status");
+            Pulse.Table(new[] { new { Name = "Olena", Orders = 3, ApiKey = "sensitive-example" } }, options =>
+            {
+                options.Labels["Name"] = "Customer";
+                options.Widths["Name"] = 12;
+                options.Format = (key, value) => key == "Orders" ? $"{value.GetInt32()} total" : value.ToString();
+            });
+            Pulse.Dump(new { Name = "Test", Password = "hidden" });
+            Pulse.Json("""{"AccessToken":"private","Name":"Json example"}""");
+            Pulse.Xml("<task password=\"hidden\">ready</task>");
+            Pulse.Yaml("apiKey: example-secret");
+            using (var progress = Pulse.Progress("Indexing", 10))
+            {
+                progress.Increment(3);
+                progress.Increment(100);
+            }
+            await Pulse.SpinnerAsync("Connecting", () => Task.CompletedTask);
+            Assert.ThrowsAny<JsonException>(() => Pulse.Json("{"));
+            Assert.Throws<ArgumentOutOfRangeException>(() => Pulse.Progress("Invalid", 0));
+        }
+        finally
+        {
+            Console.SetOut(previous);
+        }
+
+        var rendered = writer.ToString();
+        Assert.Contains("Customer", rendered);
+        Assert.Contains("3 total", rendered);
+        Assert.Contains("Current jobs", rendered);
+        Assert.Contains("Json example", rendered);
+        Assert.Contains("10/10", rendered);
+        Assert.Contains("Connecting completed", rendered);
+        Assert.Contains("[REDACTED]", rendered);
+        Assert.DoesNotContain("sensitive-example", rendered);
+        Assert.DoesNotContain("example-secret", rendered);
+        Assert.DoesNotContain("hidden", rendered);
+        Assert.DoesNotContain("private", rendered);
+    }
+
+    [Fact]
     public async Task SnapshotsKeepUnicodeAndMaskSecretsForRandomInputs()
     {
         var memory = Pulse.CreateMemorySink(256);
